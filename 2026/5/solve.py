@@ -61,7 +61,7 @@ numbers = []
 
 
 for arrangement in all_arrangements:
-    if len(arrangement) <= 3 and arrangement[0] == 1:
+    if len(arrangement) <= 3: # and arrangement[0] == 1:
         print("###########################################")
         print(f"arragement: {arrangement}")
         display = 0
