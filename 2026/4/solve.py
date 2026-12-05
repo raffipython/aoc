@@ -1,14 +1,16 @@
 import os
 
 i = 'test'
-i = 'real'
+#i = 'real'
 
 with open(i, 'r') as fd:
     f = fd.read() 
 
-grid = []
+barcodes = []
 for line in f.split("\n"):
-    l = []
-    for i in line:
-        l.append(i)
-    grid.append(l)
+    barcodes.append(line)
+
+print(barcodes)
+for i in barcodes:
+    #print(len(i))
+    pass
