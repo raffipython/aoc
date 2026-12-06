@@ -4,7 +4,7 @@ import math
 
 
 i = 'test'
-#i = 'real'
+###i = 'real'
 
 with open(i, 'r') as fd:
     f = fd.read() 
@@ -30,11 +30,6 @@ def c_divide(n, i):
     return 0
 
 def d_replace(n, i, display):
-    print("==>")
-    print(display)
-    print(i)
-    print(n)
-    print(int(str(display).replace(str(n), str(i))))
     return int(str(display).replace(str(n), str(i)))
 
 def e_octal(i):
@@ -47,12 +42,15 @@ def f_bksp(display):
 
 
 
-items = [1, 2, 3, 4, 5, 6]
+##items = [1, 2, 3, 4, 5, 6]
 items = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 all_arrangements = []
 
 for length in range(1, len(items) + 1):
-    perms = list(itertools.product(items, repeat=length))
+    #perms = list(itertools.product(items, repeat=length))
+    #perms = list(itertools.product(items, repeat=3)) #part one
+    perms = list(itertools.product(items, repeat=8)) #part two
+
     all_arrangements.extend(perms)
 
 numbers = []
@@ -61,9 +59,9 @@ numbers = []
 
 
 for arrangement in all_arrangements:
-    if len(arrangement) <= 3: # and arrangement[0] == 1:
-        print("###########################################")
-        print(f"arragement: {arrangement}")
+    if True: #len(arrangement) <= 3: # and arrangement[0] == 1: ## part one
+        #print("###########################################")
+        #print(f"arragement: {arrangement}")
         display = 0
 
 
@@ -79,8 +77,8 @@ for arrangement in all_arrangements:
             elif i == 2:    # [*9]
                 display = int(b_multi(display, 9))
 
-            elif i == 3:    # [/2]. [/3]
-                display = int(c_divide(display, 3))
+            elif i == 3:    # [/2]. [/3]            
+                display = int(c_divide(display, 3)) #TODO
 
             elif i == 4:    # [1->9]
                 display = int(d_replace(1, 9, display))
@@ -91,6 +89,8 @@ for arrangement in all_arrangements:
             elif i == 6:    # [bksp]
                 display = int(f_bksp(display))
 
+
+
             elif i == 7:    # [0->3]
                 display = int(d_replace(0, 3, display))
 
@@ -100,8 +100,9 @@ for arrangement in all_arrangements:
             elif i == 9:    # [5]
                 display = int(a_num(display, 5))            
 
-        print(f"after {display}")
-        numbers.append(display)
+        #print(f"after {display}")
+        if display < 10000:
+            numbers.append(display)
 
 print(sorted(set(numbers)))
 answer = 0
@@ -110,8 +111,15 @@ for i in sorted(set(numbers)):
     answer += i 
     #print(answer)
 
+# 3184971    too low 5 digits
+# 11152861   too low 6 digits
+# 27796871   7 digits WRONG
+# 45272049   8 digits
+# 44571554   too high 
+
 print(answer)
 
+# part one 19872
 
 
 
@@ -122,17 +130,3 @@ print(answer)
 
 
 
-
-
-
-#[A]: When pressed, appends A to the displayed value. (If the displayed value was 0, it is replaced with A instead.) So, if the screen currently shows 0, pushing [3] once would change the value to 3, and pushing it a second time would change the value to 33.
-
-#[*A]: When pressed, multiplies the displayed value by A. If the screen currently shows 0, pushing [*11] once would leave the value as 0; if the screen currently shows 123, pushing [*11] would change the value to 1353.
-
-#[/A]: When pressed, divides the displayed value by A, rounded down. If the screen currently shows 118, pushing [/7] would change the value to 16; pushing [/7] again would change the value to 2.
-
-#[A->B]: When pressed, replaces all instances of A in the displayed value with B. If the screen currently shows 101, pushing [1->8] would change the value to 808. If the screen currently shows 0, pushing [0->8] would change the value to 8.
-
-#[oct]: When pressed, replaces the displayed value with the digits of its octal representation. If the screen currently shows 123, pushing [oct] would change the value to 173; pushing [oct] a second time would change the value to 255.
-
-#[bksp]: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes 0 instead.) If the screen currently shows 26, pushing [bksp] would change the value to 2; pushing [bksp] a second time would change the value to 0, and pushing [bksp] again would leave the value as 0.
