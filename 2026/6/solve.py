@@ -26,7 +26,7 @@ for line in f.split("\n"):
 
 
 
-#print(sorted(edges))
+print(sorted(edges))
 
 # find corner
 counter = {}
@@ -262,3 +262,104 @@ net.set_options("""
 net.write_html("graph.html", open_browser=True)
 
 print("[+] Graph saved to graph.html")
+
+
+#### in ASCII
+
+
+import networkx as nx
+
+
+
+GRID_SIZE = 41
+SHOW_LABELS = True
+
+G = nx.Graph()
+G.add_edges_from(edges)
+
+# Find the four corners
+corners = [n for n, d in G.degree() if d == 2]
+
+if len(corners) != 4:
+    raise ValueError(f"Expected 4 corners, found {len(corners)}")
+
+# Select top-left corner
+corner_a = corners[0]
+
+dist_a = nx.single_source_shortest_path_length(G, corner_a)
+
+# Select top-right corner
+corner_b = next(
+    n for n in corners
+    if dist_a[n] == GRID_SIZE - 1
+)
+
+dist_b = nx.single_source_shortest_path_length(G, corner_b)
+
+# Reconstruct grid
+grid = [[None] * GRID_SIZE for _ in range(GRID_SIZE)]
+positions = {}
+
+for node in G.nodes:
+    x = (dist_a[node] - dist_b[node] + GRID_SIZE - 1) // 2
+    y = dist_a[node] - x
+
+    grid[y][x] = node
+    positions[node] = (x, y)
+
+# Determine node label width
+width = max(len(str(n)) for n in G.nodes) if SHOW_LABELS else 1
+
+lines = []
+
+# Render ASCII graph
+for y in range(GRID_SIZE):
+
+    horizontal = ""
+    vertical = ""
+
+    for x in range(GRID_SIZE):
+
+        node = grid[y][x]
+
+        label = str(node) if SHOW_LABELS else "o"
+
+        horizontal += label.center(width)
+
+        # Horizontal connections
+        if x < GRID_SIZE - 1:
+            neighbor = grid[y][x + 1]
+
+            if G.has_edge(node, neighbor):
+                horizontal += "---"
+            else:
+                horizontal += "   "
+
+        # Vertical connections
+        if y < GRID_SIZE - 1:
+            neighbor = grid[y + 1][x]
+
+            if G.has_edge(node, neighbor):
+                vertical += "|".center(width)
+            else:
+                vertical += " " * width
+
+            if x < GRID_SIZE - 1:
+                vertical += "   "
+
+    lines.append(horizontal)
+
+    if y < GRID_SIZE - 1:
+        lines.append(vertical)
+
+output = "\n".join(lines)
+
+print(output)
+
+# Save ASCII graph to a text file
+with open("graph.txt", "w") as f:
+    f.write(output + "\n")
+
+
+# use math to rotate 90 degrees the nodes and 27,15 becomes 35,39
+
