@@ -31,6 +31,7 @@ intial = current
 facing  = 1 
 # 1 = north , 2 = east , 3 = south , 4 = west
 visited = []
+
 for d in directions:
     print("-------")
     print(d)
@@ -47,33 +48,49 @@ for d in directions:
 
     if facing == 1:
         if direction == "R":
+            for i in range(x, distance):
+                print(i, y)
             x = x + distance
             facing = 2
         elif direction == "L":
             x = x - distance
+            for i in range(x, distance, -1):
+                print(i, y)
             facing = 4
 
     elif facing == 2:
         if direction == "R":
+            for i in range(y, distance, -1):
+                print(x, i)
             y = y - distance
             facing = 3
         elif direction == "L":
+            for i in range(y, distance):
+                print(x, i)
             y = y + distance
             facing = 1
 
     elif facing == 3:
         if direction == "R":
+            for i in range(x, distance, -1):
+                print(i, y)
             x = x - distance
             facing = 4
         elif direction == "L":
+            for i in range(x, distance):
+                print(i, y)
             x = x + distance
             facing = 2
 
     elif facing == 4:
         if direction == "R":
+            for i in range(y, distance):
+                print(x, i)
             y = y + distance
             facing = 1
         elif direction == "L":
+            for i in range(y, distance, -1):
+                print(x, i)
             y = y - distance
             facing = 3
 
